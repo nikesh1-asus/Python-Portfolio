@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nikesh Ojha</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/nikesh.jpg') }}">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+    <header>
+        <nav>
+    <a href="#home"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="#about"><i class="fa-solid fa-user"></i> About</a>
+    <a href="#skills"><i class="fa-solid fa-code"></i> Skills</a>
+     <a href="#services">Services</a>
+   <a href="#projects"><i class="fa-solid fa-project-diagram"></i> Projects</a>
+    <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+
+    <button id="darkModeToggle" class="dark-btn">🌙</button>
+</nav>
+
+    <!-- Home Section -->
+<section id="home" class="home-section">
+    <div class="home-container">
+            <!-- Social Media Sidebar -->
+
+     <div class="social-sidebar">
+    <a href="https://github.com/nikesh1-asus" target="_blank"><i class="fab fa-github"></i></a>
+    <a href="https://www.linkedin.com/in/nikesh-ojha-3698a7223/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://www.instagram.com/nikesh_1111/" target="_blank"><i class="fab fa-instagram"></i></a>
+</div>
+
+        <div class="home-text">
+<h1>
+    Hi, I'm <span class="highlight typing"></span>
+</h1>
+            <h2>Software Developer</h2>
+            <p>
+                Passionate about Python, Flask, Web Development, and building
+                real-world applications with clean and scalable code.
+            </p>
+
+            <div class="home-buttons">
+                <a href="#projects" class="btn primary">View Projects</a>
+                <a href="#contact" class="btn secondary">Contact Me</a>
+            </div>
+        </div>
+
+        <div class="home-image">
+            <img src="{{ url_for('static', filename='images/nikesh.jpg') }}"
+                 alt="Nikesh Photo">
+        </div>
+    </div>
+
+</section>
+
+
+
+  <!-- About Me Section -->
+<section id="about">
+    <h2><i class="fa-solid fa-user"></i> {{ about_me.title }}</h2>
+    <div class="about-container">
+        <img src="{{ url_for('static', filename='images/nikesh.jpg') }}" alt="My Photo" class="profile-photo">
+        <p>{{ about_me.description }}</p>
+    </div>
+</section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2><i class="fa-solid fa-code"></i> Skills</h2>
+        <div class="skills-container">
+            {% for skill in skills %}
+                <div class="skill-card" style="background-color: {{ skill.color }};">
+                    {{ skill.name }}
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+<!-- Services Section -->
+<section id="services">
+    <h1>Services</h1>
+    <p>What I offer</p>
+
+    <div class="services-container">
+
+        <div class="service-card">
+            <h3>{ } Web Developer</h3>
+            <p class="view-more" onclick="openModal('web')">View more →</p>
+        </div>
+
+        <div class="service-card">
+            <h3>UI/UX Design</h3>
+            <p class="view-more" onclick="openModal('uiux')">View more →</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Photography</h3>
+            <p class="view-more" onclick="openModal('photo')">View more →</p>
+        </div>
+
+    </div>
+</section>
+
+
+
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal()">✖</span>
+    <h2 id="modal-title"></h2>
+    <ul id="modal-content"></ul>
+  </div>
+</div>
+
+
+
+
+<!-- Qualification Section -->
+<section class="qualification">
+  <h1>Qualification</h1>
+  <p class="subtitle">My personal journey</p>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button type="button" class="tab active" onclick="showEducation()">🎓 Education</button>
+    <button type="button" class="tab" onclick="showWork()">💼 Work</button>
+  </div>
+
+  <!-- Education Timeline -->
+  <div id="education" class="timeline">
+    {% for q in qualifications %}
+      <div class="timeline-item {{ q.side }}">
+        <h3>{{ q.title }}</h3>
+        <p>{{ q.institution }}</p>
+        <span class="date">{{ q.year }}</span>
+      </div>
+      <div class="dot"></div>
+    {% endfor %}
+  </div>
+
+  <!-- Work Timeline -->
+  <div id="work" class="timeline hidden">
+  {% for w in work_experience %}
+    <div class="timeline-item {{ w.side }}">
+      <h3>{{ w.title }}</h3>
+      <p>{{ w.company }}</p>
+      <span class="date">{{ w.year }}</span>
+      <p class="desc">{{ w.description }}</p>
+    </div>
+    <div class="dot"></div>
+  {% endfor %}
+</div>
+
+</section>
+
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2><i class="fa-solid fa-project-diagram"></i> Projects</h2>
+        <div class="projects-container">
+            {% for project in projects %}
+                <div class="project-card">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description }}</p>
+                    <a href="{{ project.link }}" target="_blank"><i class="fa-solid fa-link"></i> View Project</a>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2><i class="fa-solid fa-envelope"></i> Contact Me</h2>
+        <h3><i class="fa-solid fa-handshake"></i> Get in touch with me</h3>
+        <form action="{{ url_for('contact') }}" method="POST">
+            <input type="text" name="name" placeholder="Your FullName" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" required></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+    <footer class="footer">
+  <div class="footer-bottom">
+    <p>© 2026 Your Name | Built with passion and creativity    
+</p>
+  </div>
+</footer>
+<!-- Scroll button -->
+<button id="scrollTopBtn">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- JS file included here, just before closing body -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

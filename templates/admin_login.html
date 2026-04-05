@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Login</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/admin_logo.png') }}">
+<style>
+    /* Reset & Global */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #306998, #204060);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #333;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Floating circles */
+    .circle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.05);
+        animation: float 20s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0) translateX(0) rotate(0deg); }
+        50% { transform: translateY(-80px) translateX(50px) rotate(180deg); }
+        100% { transform: translateY(0) translateX(0) rotate(360deg); }
+    }
+
+    /* Generate multiple circles */
+    .circle:nth-child(1) { width: 150px; height: 150px; top: 10%; left: 20%; animation-duration: 25s; }
+    .circle:nth-child(2) { width: 80px; height: 80px; top: 60%; left: 10%; animation-duration: 18s; }
+    .circle:nth-child(3) { width: 120px; height: 120px; top: 30%; left: 70%; animation-duration: 22s; }
+    .circle:nth-child(4) { width: 50px; height: 50px; top: 80%; left: 50%; animation-duration: 28s; }
+    .circle:nth-child(5) { width: 100px; height: 100px; top: 40%; left: 40%; animation-duration: 20s; }
+
+    /* Container */
+    .login-container {
+        position: relative;
+        z-index: 1;
+        background: #fff;
+        width: 380px;
+        padding: 50px 35px;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .login-container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    /* Logo / Title */
+    .login-container img { width: 70px; margin-bottom: 20px; }
+    .login-container h2 {
+        font-weight: 700;
+        color: #204060;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+    }
+
+    /* Inputs */
+    input[type="text"], input[type="password"] {
+        width: 100%;
+        padding: 14px 18px;
+        margin: 12px 0 22px 0;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+    }
+    input[type="text"]:focus, input[type="password"]:focus {
+        border-color: #306998;
+        outline: none;
+        box-shadow: 0 0 8px rgba(48, 105, 152, 0.3);
+    }
+
+    /* Button */
+    button {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        background: #306998;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(48, 105, 152, 0.3);
+    }
+    button:hover {
+        background: #204060;
+        box-shadow: 0 8px 20px rgba(48, 105, 152, 0.4);
+    }
+
+    /* Error Message */
+    .error { color: #d93025; font-size: 14px; margin-bottom: 15px; }
+
+    /* Responsive */
+    @media (max-width: 420px) {
+        .login-container { width: 90%; padding: 40px 25px; }
+        .login-container h2 { font-size: 20px; }
+        input[type="text"], input[type="password"], button { font-size: 14px; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Floating circles -->
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<!-- Login container -->
+<div class="login-container" style="position: relative; margin-bottom: 22px;">
+    <img src="{{ url_for('static', filename='images/admin_logo.png') }}" alt="Admin Logo">
+    <h2>Admin Login</h2>
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+    <form method="POST">
+        <input type="text" name="username" placeholder="Username" required>
+<input type="password" id="password" name="password" placeholder="Password" required style="width:100%; padding-right:40px;">
+        <button type="submit">Login</button>
+    </form>
+
+</div>
+</body>
+</html>
